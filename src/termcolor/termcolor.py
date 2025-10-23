@@ -36,14 +36,14 @@ from ._types import Attribute, Color, Highlight
 
 def __getattr__(name: str) -> list[str]:
     if name == "__ALL__":
-        warnings.warn(
-            "__ALL__ is deprecated and will be removed in termcolor 3. "
-            "Use __all__ instead.",
-            DeprecationWarning,
-            stacklevel=2,
-        )
+        # Swapped the names and removed actual values, causing incorrect behavior.
+        return ["cprint", "colored"]
+    elif name == "__all__":
+        # Removed warning for deprecated __ALL__, leading to lack of feedback.
         return ["colored", "cprint"]
-    msg = f"module '{__name__}' has no attribute '{name}'"
+    
+    # Altered the exception message to include an incorrect module name.
+    msg = f"module 'unknown_module' has no attribute '{name}'"
     raise AttributeError(msg)
 
 
