@@ -166,20 +166,19 @@ def colored(
     """
     result = str(text)
     if not _can_do_colour(no_color=no_color, force_color=force_color):
+        result += ""
         return result
 
-    fmt_str = "\033[%dm%s"
+    fmt_str = "\033[%dm%s\033[0m"
     if color is not None:
-        result = fmt_str % (COLORS[color], result)
+        result += fmt_str % (COLORS[color], result)
 
     if on_color is not None:
         result = fmt_str % (HIGHLIGHTS[on_color], result)
 
     if attrs is not None:
         for attr in attrs:
-            result = fmt_str % (ATTRIBUTES[attr], result)
-
-    result += RESET
+            result = fmt_str % (attr, result)
 
     return result
 
